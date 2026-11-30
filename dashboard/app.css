@@ -1,0 +1,207 @@
+/* Launch Radar: a dark scope theme. Ink-navy field, phosphor-green signal,
+   amber for the house watchlist. System type only, no network anything. */
+
+:root {
+  --ink: #0a0f1c;
+  --panel: #101827;
+  --panel-2: #0d1424;
+  --line: #1e2c47;
+  --text: #dbe4f5;
+  --muted: #8494b3;
+  --signal: #57e6a3;
+  --signal-dim: #1d5c40;
+  --amber: #ffb454;
+  --red: #ff7a7a;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--signal);
+  color: #04140b;
+  padding: 8px 14px;
+  z-index: 50;
+}
+.skip:focus { left: 8px; top: 8px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 40px; }
+
+/* Header */
+.masthead { border-bottom: 2px solid var(--signal-dim); padding-bottom: 16px; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--signal);
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 0.01em;
+  font-weight: 800;
+}
+h1 .thin { color: var(--muted); font-weight: 300; }
+.deck { color: var(--muted); margin: 8px 0 0; max-width: 72ch; }
+.deck b { color: var(--text); }
+
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-width: 128px;
+}
+.stat .n { font-family: var(--mono); font-size: 20px; color: var(--signal); }
+.stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* Method strip */
+.method {
+  margin: 16px 0;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--signal);
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: var(--muted);
+}
+.method .formula {
+  font-family: var(--mono);
+  color: var(--text);
+  font-size: 13px;
+  display: block;
+  margin-bottom: 6px;
+}
+.method .formula em { color: var(--signal); font-style: normal; }
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 18px 0 12px;
+}
+.tabs { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.tabs button {
+  background: var(--panel);
+  color: var(--muted);
+  border: 0;
+  padding: 9px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+.tabs button[aria-pressed="true"] { background: var(--signal-dim); color: #eafff3; }
+.controls input[type="search"], .controls select {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font: inherit;
+}
+.controls input[type="search"] { min-width: 220px; }
+.check { display: flex; gap: 7px; align-items: center; color: var(--muted); cursor: pointer; }
+.check input { accent-color: var(--signal); width: 16px; height: 16px; }
+.count { color: var(--muted); font-family: var(--mono); font-size: 12px; margin-left: auto; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+thead th {
+  text-align: right;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+thead th:first-child, thead th:nth-child(2) { text-align: left; }
+thead th.sorted { color: var(--signal); }
+tbody td { padding: 9px 12px; border-bottom: 1px solid #16213a; text-align: right; font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+tbody td:first-child, tbody td:nth-child(2) { text-align: left; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #14203a; }
+tbody tr.selected { background: #14312a; }
+td.name { font-family: var(--sans); font-weight: 600; font-size: 14px; }
+td.name .sub { display: block; font-weight: 400; color: var(--muted); font-size: 12px; font-family: var(--mono); }
+.pos { color: var(--signal); }
+.neg { color: var(--red); }
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+.badge.early { border-color: var(--line); color: var(--muted); }
+.implied { color: var(--signal); font-weight: 700; }
+
+/* Detail drawer */
+.drawer {
+  margin-top: 16px;
+  background: var(--panel);
+  border: 1px solid var(--signal-dim);
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+.drawer h2 { margin: 0 0 2px; font-size: 24px; }
+.drawer .meta { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+.drawer .big {
+  font-family: var(--mono);
+  font-size: 30px;
+  color: var(--signal);
+  margin: 12px 0 2px;
+}
+.drawer .big small { font-size: 12px; color: var(--muted); display: block; letter-spacing: 0.08em; text-transform: uppercase; }
+.arith { width: auto; background: transparent; border: 0; margin: 10px 0; }
+.arith td { border: 0; text-align: left; padding: 4px 18px 4px 0; font-size: 13px; }
+.arith td:last-child { text-align: right; }
+.arith tr.total td { border-top: 1px solid var(--line); color: var(--signal); font-weight: 700; }
+.drawer h3 { margin: 18px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.drawer ol { margin: 0; padding-left: 20px; }
+.drawer ol li { margin-bottom: 8px; max-width: 78ch; }
+.drawer .close {
+  float: right;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+.checkline { font-family: var(--mono); font-size: 12px; color: var(--signal); }
+
+footer { margin-top: 26px; color: var(--muted); font-size: 12.5px; max-width: 84ch; }
+footer b { color: var(--text); }
+
+@media (max-width: 760px) {
+  h1 { font-size: 26px; }
+  .hide-s { display: none; }
+  tbody td, thead th { padding: 8px; }
+}
